@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#202124">
+<title>Royal Swiss Lahore — Reservations Pro V5</title>
+<style>
+:root{--dark:#202124;--dark2:#2b2c30;--green:#3c9b67;--green2:#e7f5ed;--gold:#c9943e;--gold2:#fbf1df;--red:#d4554b;--red2:#fae9e7;--blue:#4d78c8;--blue2:#e9effa;--purple:#7b57c8;--purple2:#eee8fb;--ink:#242528;--muted:#777a80;--line:#e5e5e7;--bg:#f5f5f6;--white:#fff;--shadow:0 8px 30px rgba(0,0,0,.10)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0} .app{max-width:520px;margin:auto;min-height:100vh;background:#fff;position:relative;padding-bottom:76px}
+.top{background:var(--dark);color:#fff;padding:13px 15px 12px;position:sticky;top:0;z-index:20}.topline{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;font-size:15px}.brand small{display:block;font-size:10px;color:#bfc0c4;font-weight:500;margin-top:2px}.date{display:flex;align-items:center;gap:9px;font-weight:700}.date button{background:#343539;color:#fff;border-radius:8px;width:30px;height:30px}.actions{display:flex;gap:5px}.ico{background:#343539;color:#fff;border-radius:9px;width:34px;height:34px}.search{margin-top:11px;display:flex;gap:8px}.search input{flex:1;border:0;outline:0;border-radius:22px;background:#35363a;color:#fff;padding:11px 14px}.ai{background:#4d3d79;color:#e7dcff;border:1px solid #7763ad;border-radius:22px;padding:0 13px;font-weight:700}.navi-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.navi-title{font-size:20px;font-weight:850}.navi-sub{font-size:11px;color:var(--muted);margin-top:2px}.navi-live{font-size:9px;font-weight:850;background:var(--green2);color:var(--green);padding:5px 7px;border-radius:10px}.navi-quick{display:flex;gap:6px;overflow:auto;padding:2px 0 12px}.navi-quick button{white-space:nowrap;border:1px solid var(--line);background:#fafafa;border-radius:18px;padding:8px 10px;font-size:10px;font-weight:750}.navi-chat{min-height:170px;max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:13px;padding:10px;background:#fafafa}.navi-msg{margin:7px 0;padding:9px 10px;border-radius:11px;font-size:12px;line-height:1.45;white-space:pre-wrap}.navi-user{background:#eeeef0;margin-left:25px}.navi-bot{background:#fff;border:1px solid #e7e7e8;margin-right:25px}.navi-input{display:flex;gap:7px;margin-top:10px}.navi-input input{flex:1;border:1px solid var(--line);border-radius:11px;padding:11px;outline:0}.navi-input button{background:var(--dark);color:#fff;border-radius:11px;padding:0 16px;font-weight:800}.navi-sheet{padding-bottom:calc(19px + env(safe-area-inset-bottom))}
+.tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:88px;background:#fff;z-index:15}.tab{flex:1;background:#fff;padding:13px 4px;font-weight:750;color:#8a8b90;position:relative}.tab.active{color:var(--green)}.tab.active:after{content:"";height:2px;background:var(--green);left:22%;right:22%;bottom:0;position:absolute}.filters{display:flex;gap:7px;padding:10px 13px;overflow:auto;border-bottom:1px solid var(--line)}.chip{white-space:nowrap;border-radius:18px;padding:8px 12px;background:var(--green2);color:var(--green);font-size:12px;font-weight:750}.chip.off{background:#f0f0f1;color:#777}.selectchip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:18px;padding:7px 10px;font-weight:700;font-size:12px}
+.content{padding-bottom:18px}.hero{padding:15px;background:linear-gradient(135deg,#fafafa,#fff);border-bottom:1px solid var(--line)}.hero h2{margin:0;font-size:20px}.hero p{margin:4px 0 0;color:var(--muted);font-size:12px}.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:13px}.kpi{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff}.kpi .n{font-size:22px;font-weight:850}.kpi .l{font-size:11px;color:var(--muted);margin-top:3px}.section{padding:10px 14px 5px;font-size:11px;font-weight:850;color:#8b8c91;text-transform:uppercase;letter-spacing:.06em}.card{border-bottom:1px solid var(--line);padding:13px 14px}.res{display:grid;grid-template-columns:55px 1fr auto;gap:10px;align-items:center}.time{font-weight:800;font-size:13px}.time small{display:block;color:var(--muted);font-weight:500;font-size:10px;margin-top:2px}.name{font-weight:800;font-size:14px}.meta{font-size:11.5px;color:var(--muted);margin-top:3px}.pill{display:inline-block;border-radius:15px;padding:5px 8px;font-size:10px;font-weight:800;text-transform:capitalize}.booked{background:var(--gold2);color:#9a6820}.arrived{background:var(--blue2);color:#3f66a7}.seated{background:var(--red2);color:var(--red)}.completed{background:var(--green2);color:var(--green)}.cancelled,.noshow{background:#eee;color:#666}.pending{background:var(--purple2);color:var(--purple)}.vip{background:var(--gold);color:#fff;border-radius:8px;padding:2px 6px;font-size:9px;margin-left:5px}.buttons{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.btn{border-radius:9px;padding:8px 11px;font-weight:750;font-size:11px}.primary{background:var(--green);color:#fff}.ghost{background:#f0f0f1;color:#333}.gold{background:var(--gold2);color:#80581e}.danger{background:var(--red2);color:var(--red)}
+.floor{margin:13px;border:1px solid var(--line);border-radius:15px;background:#fafafa;min-height:500px;position:relative;overflow:auto}.floor-inner{position:relative;min-width:480px;min-height:520px}.table{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:11px;font-weight:850;border:2px solid var(--green);background:var(--green2);color:var(--green);user-select:none;touch-action:none}.table.round{border-radius:50%}.table.square{border-radius:11px}.table.booked{border-color:var(--gold);background:var(--gold2);color:#9a6820}.table.seated{border-color:var(--red);background:var(--red2);color:var(--red)}.table.cleaning{border-color:#777;background:#eee;color:#666}.table small{font-size:9px;font-weight:600}.legend{display:flex;gap:12px;padding:0 14px 12px;font-size:10px;color:var(--muted);flex-wrap:wrap}.legend i{width:9px;height:9px;display:inline-block;border-radius:3px;margin-right:4px}
+.reportgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:13px}.barbox{margin:0 13px 13px;border:1px solid var(--line);border-radius:14px;padding:13px}.barrow{display:grid;grid-template-columns:65px 1fr 30px;gap:7px;align-items:center;margin:9px 0;font-size:10px}.bar{height:9px;background:#ececee;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.subtabs{display:flex;gap:6px;padding:11px 13px 0;overflow:auto}.subtab{white-space:nowrap;padding:8px 14px;border-radius:20px;background:#f0f0f1;color:#666;font-weight:750;font-size:12px}.subtab.active{background:var(--dark);color:#fff}
+.rangebar{display:flex;align-items:center;gap:8px;padding:12px 13px 4px}.rangebar .selectchip{flex:1;text-align:left;padding:11px 13px}.iconbtn{width:38px;height:38px;flex:0 0 auto;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--green)}
+.growth-title{padding:13px 13px 2px;font-size:16px;font-weight:850}.growth-sub{padding:0 13px 10px;font-size:11.5px;color:var(--muted)}
+.growth{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 13px 13px}.growthcard{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff}.growthcard .gl{font-size:12px;color:var(--muted);font-weight:750}.growthcard .gn{font-size:22px;font-weight:850;margin-top:7px;display:flex;align-items:center;gap:6px}.growthcard .gn small{font-size:11px;color:var(--green);font-weight:800}
+.distbar{display:flex;height:10px;border-radius:9px;overflow:hidden;background:#ececee;margin:2px 13px}.distbar span{height:100%}
+.dotrow{display:flex;flex-wrap:wrap;gap:11px 16px;padding:10px 13px 15px;font-size:11.5px;color:var(--ink);font-weight:700}.dotrow i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:5px}
+.rtable{margin:0 13px 13px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.rtable table{width:100%;border-collapse:collapse;font-size:12px}.rtable th{text-align:right;padding:12px 10px;color:var(--muted);font-weight:750;font-size:11px;border-bottom:1px solid var(--line)}.rtable th:first-child,.rtable td:first-child{text-align:left;color:var(--ink)}.rtable td{padding:12px 10px;border-bottom:1px solid var(--line);font-weight:800;text-align:right}.rtable tr:last-child td{border-bottom:0}.rtable .fnote{padding:9px 12px;font-size:10px;color:var(--muted);font-style:italic;border-top:1px solid var(--line)}
+.funnel{margin:0 13px 13px}.funnelrow{display:grid;grid-template-columns:88px 1fr 32px;gap:8px;align-items:center;margin:9px 0;font-size:10.5px}
+.reviewscore{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid var(--line);border-radius:14px;margin:13px}.reviewscore .big{font-size:34px;font-weight:850}.stars{color:var(--gold);letter-spacing:2px;font-size:13px}
+.reviewitem{padding:13px 14px;border-bottom:1px solid var(--line)}.reviewitem .rhead{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px}
+.more .item{padding:16px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-weight:750;font-size:13px}.more .item small{display:block;color:var(--muted);font-weight:500;margin-top:3px}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:var(--dark);z-index:30;display:flex;height:67px;align-items:center}.nav{flex:1;color:#888;background:transparent;font-size:9px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px}.nav.active{color:#fff}.nav svg{width:21px;height:21px}.fab{width:52px;height:52px;border-radius:15px;background:var(--gold);color:#342100;margin-top:-22px;box-shadow:0 5px 18px rgba(0,0,0,.3);font-size:25px}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;align-items:flex-end;justify-content:center}.overlay.show{display:flex}.sheet{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:19px}.sheet h3{margin:0 0 15px;font-size:18px}.field{margin-bottom:12px}.field label{display:block;font-size:11px;font-weight:800;color:#777;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fafafa;padding:11px;outline:none}.field textarea{min-height:80px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions2{display:flex;gap:8px;margin-top:15px}.actions2 .btn{flex:1;padding:12px}.close{float:right;background:#f0f0f1;border-radius:50%;width:31px;height:31px}.searchlist{max-height:260px;overflow:auto}.empty{text-align:center;padding:60px 20px;color:#888;font-weight:700}.toast{position:fixed;z-index:100;bottom:82px;left:50%;transform:translateX(-50%);background:#232428;color:#fff;border-radius:10px;padding:11px 15px;font-size:12px;display:none}.toast.show{display:block}.note{background:#fff9ed;border:1px solid #f0dfbf;border-radius:10px;padding:9px;font-size:11px;color:#765620;margin-bottom:10px}
+@media(min-width:700px){body{padding:20px}.app{border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}.top{position:relative}.tabs{top:0}.bottom{position:absolute}}
+.capacity-warning{background:var(--red2);color:var(--red);border:1px solid #efc9c5;border-radius:10px;padding:9px 10px;font-size:11px;font-weight:700;margin:8px 0}.success-note{background:var(--green2);color:var(--green);border-radius:10px;padding:8px 10px;font-size:11px;font-weight:700}.floor-legend{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}.legend{font-size:10px;padding:5px 8px;border-radius:12px;background:#f2f2f3}.cloud-status{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:8px;background:#3a3b3f;color:#c8c8cc;font-size:8px;font-weight:800}.cloud-status.ok{background:#183b29;color:#9ee0b8}.cloud-status:not(.ok){opacity:.9}
+
+/* Eat-App style overview */
+.hcount{display:flex;align-items:center;gap:7px;font-weight:800;font-size:16px}
+.hcount svg{width:19px;height:19px;flex:0 0 auto}
+.hidden-meta{display:none}
+.filtersRow{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.filtersRow .filters{border-bottom:0;flex:1;padding-right:6px}
+.filterIcon{width:34px;height:34px;flex:0 0 auto;margin-right:12px;border-radius:9px;background:#f0f0f1;color:#444;display:flex;align-items:center;justify-content:center}
+.sectionbar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-weight:800;font-size:14px;user-select:none}
+.sectionbar.dark{background:#2b2c30;color:#fff}
+.sectionbar.light{background:#f2f2f3;color:#242528}
+.sectionbar .sctitle{display:flex;align-items:center;gap:8px}
+.sectionbar .chev{font-size:12px;opacity:.85}
+.sectionbar .counts{display:flex;gap:16px;font-size:12.5px;font-weight:750}
+.sectionbar .counts span{display:flex;align-items:center;gap:5px}
+.sectionbar .counts svg{width:15px;height:15px}
+.rescard2{display:flex;padding:14px;border-bottom:1px solid var(--line);gap:11px;align-items:flex-start}
+.rescard2 .rtime{width:56px;flex:0 0 auto;font-weight:800;font-size:14.5px;line-height:1.25}
+.rescard2 .rtime small{display:block;font-weight:750;font-size:11.5px;color:var(--muted);margin-top:1px}
+.rescard2 .rbody{flex:1;min-width:0;cursor:pointer}
+.rescard2 .rname{font-weight:800;font-size:15px}
+.rescard2 .ricons{display:flex;gap:14px;margin-top:5px;font-size:13px;color:#3a3b3f;font-weight:750;align-items:center}
+.rescard2 .ricons span{display:flex;align-items:center;gap:5px}
+.rescard2 .ricons svg{width:15px;height:15px}
+.rescard2 .rbadges{margin-top:6px;font-size:15px;display:flex;gap:6px}
+.rescard2 .rnote{display:flex;gap:6px;align-items:flex-start;margin-top:7px;font-size:12px;color:#555;background:#fdf6e6;border-radius:8px;padding:6px 8px}
+.rescard2 .rnote svg{width:14px;height:14px;color:#c9943e;flex:0 0 auto;margin-top:1px}
+.checkbtn{width:38px;height:38px;border-radius:10px;background:var(--blue2);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.checkbtn svg{width:18px;height:18px}
+.waitcard{display:flex;padding:16px 14px;border-bottom:1px solid var(--line)}
+.waitbadge-col{width:48px;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:2px}
+.waitbadge{width:27px;height:27px;border-radius:8px;background:var(--green2);color:var(--green);font-weight:850;font-size:12px;display:flex;align-items:center;justify-content:center}
+.waittime{font-weight:800;font-size:13px;text-align:center;line-height:1.25}
+.waittime small{display:block;font-weight:750;font-size:11px;color:var(--muted);margin-top:1px}
+.waitbody{flex:1;min-width:0;position:relative;padding-right:40px}
+.waitname{font-weight:800;font-size:16px}
+.waiticons{display:flex;gap:14px;margin-top:6px;font-size:13px;color:#3a3b3f;font-weight:750;align-items:center}
+.waiticons span{display:flex;align-items:center;gap:5px}
+.waiticons svg{width:15px;height:15px}
+.waitbadgeemoji{margin-top:6px;font-size:16px}
+.waitclock{position:absolute;right:0;top:0;width:34px;height:34px;border-radius:10px;background:var(--purple2);color:var(--purple);display:flex;align-items:center;justify-content:center}
+.waitclock svg{width:17px;height:17px}
+.waitpills{display:flex;gap:8px;margin:9px 0 6px}
+.waitpill{padding:6px 11px;border-radius:14px;font-size:11.5px;font-weight:800}
+.waitpill.wait{background:var(--red2);color:var(--red)}
+.waitpill.est{background:var(--purple2);color:var(--purple)}
+.waitnote{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:#555;margin-bottom:11px;background:#fdf6e6;border-radius:8px;padding:6px 8px}
+.waitnote svg{width:14px;height:14px;color:#c9943e;flex:0 0 auto;margin-top:1px}
+.waitactions{display:flex;gap:9px}
+.callbtn{flex:0 0 auto;border:1.6px solid var(--green);color:var(--green);background:#fff;border-radius:11px;padding:12px 18px;font-weight:800;display:flex;align-items:center;gap:8px;font-size:13px}
+.callbtn svg{width:16px;height:16px}
+.readybtn{flex:1;background:#a9e6bd;color:#173d27;border-radius:11px;padding:12px;font-weight:850;display:flex;align-items:center;justify-content:center;gap:9px;font-size:13.5px}
+.readybtn svg{width:17px;height:17px}
+.chatfab{position:fixed;left:14px;bottom:86px;width:48px;height:48px;border-radius:14px;background:#ffd6da;color:#a23b45;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);z-index:40}
+.chatfab svg{width:22px;height:22px}
+@media(min-width:700px){.chatfab{position:absolute}}
+
+.login-screen{display:none;min-height:100vh;background:linear-gradient(145deg,#202124,#2b2c30);align-items:center;justify-content:center;padding:24px}.login-screen.show{display:flex}.login-card{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:28px;box-shadow:0 18px 60px rgba(0,0,0,.28)}.login-brand{text-align:center;margin-bottom:24px}.login-brand h1{margin:0;font-size:23px;color:#202124}.login-brand p{margin:5px 0 0;color:#777;font-size:12px}.login-field{margin-bottom:14px}.login-field label{display:block;font-size:11px;font-weight:800;color:#666;margin-bottom:6px}.login-field input{width:100%;padding:13px;border:1px solid #ddd;border-radius:11px;outline:none;background:#fafafa}.login-btn{width:100%;padding:13px;border-radius:11px;background:#3c9b67;color:#fff;font-weight:800}.login-error{display:none;background:#fae9e7;color:#b43b32;border-radius:10px;padding:10px;font-size:11px;margin-bottom:12px}.login-error.show{display:block}.user-badge{font-size:9px;color:#bfc0c4;margin-top:3px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login-screen show">
+  <div class="login-card">
+    <div class="login-brand"><h1>ROYAL SWISS LAHORE</h1><p>Restaurant Reservations • Secure Login</p></div>
+    <div id="loginError" class="login-error"></div>
+    <div class="login-field"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Enter your email"></div>
+    <div class="login-field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')loginUser()"></div>
+    <button class="login-btn" id="loginBtn" onclick="loginUser()">Sign In</button>
+  </div>
+</div>
+<div class="app" id="appShell" style="display:none;">
+<header class="top">
+ <div class="topline"><div class="hcount" id="ICO_PEOPLE_SLOT"><span id="totalGuests">0</span></div><div class="date"><button onclick="moveDate(-1)">‹</button><span id="dateLabel"></span><button onclick="moveDate(1)">›</button></div><div class="actions"><button class="ico" id="ICO_BELL_SLOT" onclick="toast('Notifications panel ready')"></button><button class="ico" onclick="showView('more')">⋮</button></div></div>
+ <div class="hidden-meta"><span id="cloudStatus" class="cloud-status">Secure login required</span><span id="userBadge" class="user-badge"></span></div>
+ <div class="search"><input id="search" placeholder="Search guest, phone or table" oninput="render()"><button class="ai" onclick="openNavi()">✦ Navi</button></div>
+</header>
+<div class="tabs" id="tabs"><button class="tab active" onclick="tab('reservations')">Reservations</button><button class="tab" onclick="tab('waitlist')">Waitlist</button><button class="tab" onclick="tab('servers')">Service</button></div>
+<div class="filtersRow"><div class="filters" id="filters"><button class="chip" id="fSeated" onclick="toggle('seated')">Seated</button><button class="chip" id="fUpcoming" onclick="toggle('upcoming')">Upcoming</button><button class="selectchip" onclick="cycleShift()" id="shiftBtn">All shifts ▾</button><button class="selectchip" onclick="cycleGuestType()" id="guestTypeBtn">All guests ▾</button></div><button class="filterIcon" id="ICO_SLIDERS_SLOT" onclick="toast('Advanced filters')"></button></div>
+<main class="content" id="content"></main>
+<div class="chatfab" id="ICO_CHAT_SLOT" onclick="openNavi()"></div>
+<nav class="bottom"><button class="nav active" data-v="overview" onclick="showView('overview')">▦<span>OVERVIEW</span></button><button class="nav" data-v="floor" onclick="showView('floor')">⌗<span>FLOOR</span></button><button class="nav" onclick="fab()"><span class="fab">＋</span></button><button class="nav" data-v="reports" onclick="showView('reports')">▥<span>REPORTS</span></button><button class="nav" data-v="more" onclick="showView('more')">☰<span>MORE</span></button></nav>
+</div>
+
+<div class="overlay" id="resModal"><div class="sheet"><button class="close" onclick="closeM('resModal')">×</button><h3 id="resTitle">New Reservation</h3><input type="hidden" id="rid"><div class="field"><label>Guest name *</label><input id="rname" placeholder="Guest full name"></div><div class="grid2"><div class="field"><label>Phone *</label><input id="rphone" placeholder="03xx-xxxxxxx"></div><div class="field"><label>Party size *</label><input id="rparty" type="number" min="1" value="2"></div></div><div class="grid2"><div class="field"><label>Date *</label><input id="rdate" type="date"></div><div class="field"><label>Time *</label><input id="rtime" type="time"></div></div><div class="grid2"><div class="field"><label>Table</label><select id="rtable"></select><div id="tableHint" class="meta"></div></div><div class="field"><label>Status</label><select id="rstatus"><option value="pending">Pending</option><option value="booked">Confirmed</option><option value="arrived">Arrived</option><option value="seated">Seated</option><option value="completed">Completed</option><option value="noshow">No-show</option><option value="cancelled">Cancelled</option></select></div></div><div class="grid2"><div class="field"><label>Booking source</label><select id="rsource"><option>Direct</option><option>Instagram</option><option>Google</option><option>WhatsApp</option><option>Walk-in</option><option>Phone</option></select></div><div class="field"><label>Occasion / preferences</label><input id="roccasion" placeholder="Birthday, anniversary..."></div></div><div class="field"><label>Notes</label><textarea id="rnotes"></textarea></div><div class="actions2"><button class="btn ghost" onclick="closeM('resModal')">Cancel</button><button class="btn primary" onclick="saveRes()">Save Reservation</button></div><div class="buttons" id="editActions"></div></div></div>
+
+<div class="overlay" id="waitModal"><div class="sheet"><button class="close" onclick="closeM('waitModal')">×</button><h3>Add to Waitlist</h3><div class="field"><label>Guest name</label><input id="wname"></div><div class="grid2"><div class="field"><label>Phone</label><input id="wphone"></div><div class="field"><label>Party</label><input id="wparty" type="number" value="2"></div></div><div class="grid2"><div class="field"><label>Quoted wait (min)</label><input id="wwait" type="number" value="15"></div><div class="field"><label>Preferred area</label><input id="warea" placeholder="Main / Terrace"></div></div><div class="field"><label>Occasion</label><input id="woccasion" placeholder="Birthday, party..."></div><div class="field"><label>Notes</label><input id="wnotes" placeholder="e.g. need one wheel chair"></div><div class="actions2"><button class="btn ghost" onclick="closeM('waitModal')">Cancel</button><button class="btn primary" onclick="saveWait()">Add Guest</button></div></div></div>
+
+<div class="overlay" id="tableModal"><div class="sheet"><button class="close" onclick="closeM('tableModal')">×</button><h3>Table Management</h3><div class="note">Add tables here. On the Floor view, long-press/drag a table to reposition it. Positions are saved to the cloud when Firebase is connected.</div><div class="grid2"><div class="field"><label>Table number/name</label><input id="tname" placeholder="T1"></div><div class="field"><label>Capacity</label><input id="tcap" type="number" value="4"></div></div><div class="grid2"><div class="field"><label>Shape</label><select id="tshape"><option value="round">Round</option><option value="square">Square</option></select></div><div class="field"><label>Size</label><select id="tsize"><option value="66">2-top</option><option value="82" selected>4-top</option><option value="105">6-top</option><option value="125">8-top</option></select></div></div><div class="actions2"><button class="btn ghost" onclick="closeM('tableModal')">Close</button><button class="btn primary" onclick="addTable()">Add Table</button></div><div id="tableList"></div></div></div>
+
+<div class="overlay" id="guestModal"><div class="sheet"><button class="close" onclick="closeM('guestModal')">×</button><h3>Guest Profile</h3><div id="guestBody"></div></div></div>
+<div class="overlay" id="confirmModal"><div class="sheet"><button class="close" onclick="closeM('confirmModal')">×</button><h3>Reservation Confirmation</h3><div id="confirmBody"></div></div></div>
+<div class="overlay" id="naviModal"><div class="sheet navi-sheet"><button class="close" onclick="closeM('naviModal')">×</button><div class="navi-head"><div><div class="navi-title">✦ Navi</div><div class="navi-sub">Royal Swiss Reservations Assistant</div></div><span class="navi-live">LIVE DATA</span></div><div class="navi-quick"><button onclick="naviQuick('summary')">Today’s Summary</button><button onclick="naviQuick('arrivals')">Upcoming Arrivals</button><button onclick="naviQuick('tables')">Available Tables</button><button onclick="naviQuick('vip')">VIP Guests</button><button onclick="naviQuick('seated')">Currently Seated</button><button onclick="naviQuick('waitlist')">Waitlist</button></div><div id="naviChat" class="navi-chat"></div><div class="navi-input"><input id="naviInput" placeholder="Ask Navi about reservations..." onkeydown="if(event.key==='Enter') askNavi()"><button onclick="askNavi()">Ask</button></div></div></div><div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* Firebase configuration connected to project: reservations-7315e.
+   Firestore sync uses the existing royalSwiss/reservationApp document.
+   Security rules should be tightened before production use. */
+
+/* Royal Swiss Reservations Pro V5 — Firebase configuration
+   Replace the values below with your Firebase Web App config.
+   Firebase Web API keys are identifiers, not passwords; protect your database with Firestore Security Rules. */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCBo7XqiGTAz0ocHujpuImc_NkXDcElwNU",
+  authDomain: "reservations-7315e.firebaseapp.com",
+  projectId: "reservations-7315e",
+  storageBucket: "reservations-7315e.firebasestorage.app",
+  messagingSenderId: "901461307367",
+  appId: "1:901461307367:web:1a964782e6bac85fbd5742",
+  measurementId: "G-1R9G0VB1JC"
+};
+const KEY='royalSwissReservationsPro_v5';
+const DEFAULT_STATE={tables:[],reservations:[],waitlist:[],guests:{},reviews:[],settings:{restaurant:'Royal Swiss Lahore',policy:'Please arrive 10 minutes before your reservation.'}};
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||DEFAULT_STATE;
+if(!state.reviews)state.reviews=[];
+let firebaseReady=false,cloudSyncing=false,cloudTimer=null,unsubscribeCloud=null;
+function firebaseConfigured(){return FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.apiKey!=='YOUR_API_KEY'&&FIREBASE_CONFIG.projectId&&FIREBASE_CONFIG.projectId!=='YOUR_PROJECT_ID'}
+function setCloudStatus(text,ok=false){let e=document.getElementById('cloudStatus');if(e){e.textContent=text;e.className='cloud-status '+(ok?'ok':'')}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));if(firebaseReady&&!cloudSyncing){clearTimeout(cloudTimer);cloudTimer=setTimeout(saveCloud,350)}}
+async function saveCloud(){if(!firebaseReady||cloudSyncing)return;try{cloudSyncing=true;await firebase.firestore().collection('royalSwiss').doc('reservationApp').set({...state,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});setCloudStatus('☁ Synced',true)}catch(e){console.error(e);setCloudStatus('⚠ Offline / retrying');}finally{cloudSyncing=false}}
+let authRef=null;
+function showLogin(show){
+  document.getElementById('loginScreen').classList.toggle('show',show);
+  document.getElementById('appShell').style.display=show?'none':'block';
+}
+function loginError(msg){let e=document.getElementById('loginError');e.textContent=msg;e.classList.add('show');}
+async function loginUser(){
+  if(!authRef)return loginError('Firebase is not configured.');
+  const email=document.getElementById('loginEmail').value.trim();
+  const password=document.getElementById('loginPassword').value;
+  if(!email||!password)return loginError('Please enter your email and password.');
+  const btn=document.getElementById('loginBtn');btn.disabled=true;btn.textContent='Signing in…';
+  document.getElementById('loginError').classList.remove('show');
+  try{await authRef.signInWithEmailAndPassword(email,password);}
+  catch(e){console.error(e);loginError(e.code==='auth/invalid-credential'?'Incorrect email or password.':(e.message||'Sign-in failed.'));}
+  finally{btn.disabled=false;btn.textContent='Sign In';}
+}
+async function logoutUser(){
+  try{if(authRef)await authRef.signOut();}catch(e){console.error(e);}
+}
+function startFirebase(){
+  if(!firebaseConfigured()){setCloudStatus('Firebase not configured');showLogin(true);return;}
+  try{
+    if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+    authRef=firebase.auth();
+    const db=firebase.firestore();
+    setCloudStatus('Secure login required');
+    authRef.onAuthStateChanged(user=>{
+      if(unsubscribeCloud){unsubscribeCloud();unsubscribeCloud=null;}
+      firebaseReady=false;
+      if(!user){
+        setCloudStatus('Secure login required');
+        document.getElementById('userBadge').textContent='';
+        showLogin(true);
+        return;
+      }
+      showLogin(false);
+      firebaseReady=true;
+      document.getElementById('userBadge').textContent=user.email||'Authenticated user';
+      setCloudStatus('☁ Connecting…');
+      unsubscribeCloud=db.collection('royalSwiss').doc('reservationApp').onSnapshot(snap=>{
+        if(!snap.exists){saveCloud();setCloudStatus('☁ Live',true);return;}
+        const incoming=snap.data();
+        delete incoming.updatedAt;
+        state={...DEFAULT_STATE,...incoming};
+        if(!state.reviews)state.reviews=[];
+        localStorage.setItem(KEY,JSON.stringify(state));
+        setCloudStatus('☁ Live',true);
+        render();
+      },err=>{console.error(err);setCloudStatus('⚠ Sync error')});
+      render();
+    });
+  }catch(e){console.error(e);setCloudStatus('⚠ Firebase error');loginError('Unable to connect to Firebase.');}
+}
+
+let view='overview',currentTab='reservations',selected=new Date(),filters={seated:false,upcoming:false,vip:false},shift=0,guestType='all',drag=null;
+let reportView='overview',reportRange='7',reportShift=0,reportSource='all',reportTag='all';
+const shifts=[['All shifts',''],['Breakfast','06:00-11:00'],['Lunch','11:00-16:00'],['Dinner','16:00-23:59']];
+const sources=['Direct','Instagram','Google','WhatsApp','Walk-in','Phone'];
+const palette=['#3c9b67','#c9943e','#4d78c8','#7b57c8','#d4554b','#8a8b90'];
+function id(){return 'id_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function fmt(d){return new Date(d).toISOString().slice(0,10)}
+function label(d){return new Date(d).toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})}
+function esc(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+const SVG_PEOPLE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.34 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.34 13 8 13zm8 0c-.29 0-.62.02-.97.05C16.16 13.88 17 15.01 17 16.5V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>';
+const SVG_FORK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v7.5c0 1-.7 1.8-1.6 2V22H4V11.5C3.1 11.3 2.4 10.5 2.4 9.5V2h1.2v6.8h.9V2h1.2v6.8h.9V2H7zm7.5 0c-1.8 0-3.5 2.4-3.5 6 0 2.8 1 5 2.5 5.7V22h2V13.7C16.5 13 17.5 10.8 17.5 8c0-3.6-1.7-6-3-6z"/></svg>';
+const SVG_TABLE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>';
+const SVG_CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
+const SVG_NOTE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm2 4v2h12V8H6zm0 4v2h12v-2H6zm0 4v2h8v-2H6z"/></svg>';
+const SVG_CHECK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
+const SVG_BELL='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2h-4.4A2.2 2.2 0 0 0 12 22zm7-6v-5c0-3.1-1.9-5.6-5-6.3V4a2 2 0 0 0-4 0v.7C6.9 5.4 5 7.9 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>';
+const SVG_SLIDERS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M9 17h11"/><circle cx="13" cy="7" r="2.2" fill="currentColor" stroke="none"/><circle cx="7" cy="17" r="2.2" fill="currentColor" stroke="none"/></svg>';
+const SVG_CHAT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 9 9 0 0 1-3.1-.5L3 21l1.6-4.8a8.4 8.4 0 1 1 16.4-4.7z"/></svg>';
+const SVG_PHONE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.6 21 3 12.4 3 2c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>';
+const SVG_MAIL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></svg>';
+function injectIcons(){document.getElementById('ICO_PEOPLE_SLOT').innerHTML=SVG_PEOPLE+'<span id="totalGuests"></span>';document.getElementById('ICO_BELL_SLOT').innerHTML=SVG_BELL;document.getElementById('ICO_SLIDERS_SLOT').innerHTML=SVG_SLIDERS;document.getElementById('ICO_CHAT_SLOT').innerHTML=SVG_CHAT}
+function fmtTime12(t){if(!t)return['--','--'];let [h,m]=t.split(':').map(Number);let ap=h>=12?'PM':'AM';let hh=h%12;if(hh===0)hh=12;return [String(hh)+':'+String(m).padStart(2,'0'),ap]}
+function timeAgo(ts){let diff=Math.max(0,Date.now()-ts);let mins=Math.floor(diff/60000);if(mins<60)return mins+'m';let hrs=Math.floor(mins/60);if(hrs<24)return hrs+'h';return Math.floor(hrs/24)+'d'}
+let collapsed={upcoming:true,outshift:false};
+function toggleSection(k){collapsed[k]=!collapsed[k];render()}
+function toast(s){let e=document.getElementById('toast');e.textContent=s;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
+function openM(x){document.getElementById(x).classList.add('show')}function closeM(x){document.getElementById(x).classList.remove('show')}
+function moveDate(n){selected.setDate(selected.getDate()+n);render()}
+function tab(t){currentTab=t;document.querySelectorAll('.tab').forEach((x,i)=>x.classList.toggle('active',['reservations','waitlist','servers'][i]===t));render()}
+function showView(v){view=v;document.querySelectorAll('.nav[data-v]').forEach(x=>x.classList.toggle('active',x.dataset.v===v));document.getElementById('tabs').style.display=v==='overview'?'flex':'none';document.getElementById('filters').style.display=v==='overview'&&currentTab==='reservations'?'flex':'none';render()}
+function toggle(k){filters[k]=!filters[k];render()}
+function cycleShift(){shift=(shift+1)%4;document.getElementById('shiftBtn').textContent=shifts[shift][0]+' ▾';render()}
+function cycleGuestType(){const types=['all','regular','first','vip'];guestType=types[(types.indexOf(guestType)+1)%types.length];const labels={all:'All guests',regular:'Regular',first:'New',vip:'VIP'};document.getElementById('guestTypeBtn').textContent=labels[guestType]+' ▾';render()}
+function guestTypeOf(phone){const g=state.guests[phone];if(!g)return 'first';if(g.vip)return 'vip';return (g.visits||0)<=1?'first':'regular'}
+function inShift(t){if(!shifts[shift][1]||!t)return true;let [a,b]=shifts[shift][1].split('-');return t>=a&&t<=b}
+function init(){Object.values(state.guests).forEach(g=>{if(g.vip)g.guestType='vip';else if(!g.guestType)g.guestType=(g.visits||0)<=1?'first':'regular'});save();if(!state.tables.length){[['T1',4,'round'],['T2',4,'round'],['T3',2,'round'],['T4',4,'square'],['T5',6,'square'],['T6',8,'square'],['T7',4,'round'],['T8',2,'round']].forEach((x,i)=>state.tables.push({id:id(),name:x[0],cap:x[1],shape:x[2],size:x[1]>=8?110:x[1]>=6?95:x[1]>=4?82:66,x:15+(i%3)*145,y:15+Math.floor(i/3)*130,status:'available'}));save()}render()}
+function render(){document.getElementById('dateLabel').textContent=label(selected);document.getElementById('fSeated').classList.toggle('off',!filters.seated);document.getElementById('fUpcoming').classList.toggle('off',!filters.upcoming);let el=document.getElementById('content');if(view==='overview')currentTab==='reservations'?renderReservations(el):currentTab==='waitlist'?renderWait(el):renderService(el);else if(view==='floor')renderFloor(el);else if(view==='reports')renderReports(el);else renderMore(el)}
+function todays(){return state.reservations.filter(r=>r.date===fmt(selected)&&r.status!=='cancelled')}
+function renderReservations(el){let q=(document.getElementById('search').value||'').toLowerCase();let list=todays().filter(r=>inShift(r.time));if(filters.seated)list=list.filter(r=>r.status==='seated');if(filters.upcoming)list=list.filter(r=>['pending','booked'].includes(r.status));if(guestType!=='all')list=list.filter(r=>guestTypeOf(r.phone)===guestType);if(q)list=list.filter(r=>(r.name+' '+r.phone+' '+tableName(r.tableId)).toLowerCase().includes(q));list.sort((a,b)=>a.time.localeCompare(b.time));let all=todays();document.getElementById('totalGuests').textContent=all.reduce((s,r)=>s+r.party,0);
+let upcomingList=list.filter(r=>['pending','booked'].includes(r.status));
+let outShiftList=list.filter(r=>!['pending','booked'].includes(r.status));
+function bar(key,title,rows,cls){let n=rows.length,covers=rows.reduce((s,r)=>s+r.party,0);let open=!collapsed[key];return `<div class="sectionbar ${cls}" onclick="toggleSection('${key}')"><span class="sctitle">${title} <span class="chev">${open?'⌃':'⌄'}</span></span><span class="counts"><span>${SVG_FORK}${n}</span><span>${SVG_PEOPLE}${covers}</span></span></div>${open?(rows.length?rows.map(resCard).join(''):'<div class="empty">Nothing here.</div>'):''}`}
+el.innerHTML=`${bar('upcoming','Upcoming',upcomingList,'dark')}${bar('outshift','Out of shift',outShiftList,'light')}`;
+}
+function tableName(t){return state.tables.find(x=>x.id===t)?.name||'Unassigned'}
+function resCard(r){let g=state.guests[r.phone]||{};let [tm,ap]=fmtTime12(r.time);let badges='';if(/birthday/i.test(r.occasion||''))badges+='🎂';if(g.vip||/vip|anniversary|special/i.test(r.occasion||''))badges+='⭐';return `<div class="rescard2"><div class="rtime">${tm}<small>${ap}</small></div><div class="rbody" onclick="editRes('${r.id}')"><div class="rname">${esc(r.name)}${g.vip?'<span class="vip">VIP</span>':''}</div><div class="ricons"><span>${SVG_PEOPLE}${r.party}</span><span>${SVG_TABLE}${r.tableId?1:0}</span></div>${badges?`<div class="rbadges">${badges}</div>`:''}${r.notes?`<div class="rnote">${SVG_NOTE}<span>${esc(r.notes)}</span></div>`:''}</div><button class="checkbtn" onclick="event.stopPropagation();quickStatus('${r.id}','seated')" title="Seat guest">${SVG_CHECK}</button></div>`}
+function renderWait(el){let list=state.waitlist.filter(w=>w.status==='waiting');document.getElementById('totalGuests').textContent=list.reduce((s,w)=>s+w.party,0);el.innerHTML=list.length?list.map((w,i)=>{let added=new Date(w.addedAt);let [tm,ap]=fmtTime12(added.toTimeString().slice(0,5));let badges='';if(/birthday/i.test(w.occasion||''))badges+='🎂';if(/party|celebrat/i.test(w.occasion||w.notes||''))badges+='🎉';return `<div class="waitcard"><div class="waitbadge-col"><div class="waitbadge">#${i+1}</div><div class="waittime">${tm}<small>${ap}</small></div></div><div class="waitbody"><div class="waitclock">${SVG_CLOCK}</div><div class="waitname">${esc(w.name)}</div><div class="waiticons"><span>${SVG_PEOPLE}${w.party}</span><span>${SVG_TABLE}1</span></div>${badges?`<div class="waitbadgeemoji">${badges}</div>`:''}<div class="waitpills"><span class="waitpill wait">Waiting ${timeAgo(w.addedAt)}</span><span class="waitpill est">Est. ${w.quoted}m</span></div>${w.notes?`<div class="waitnote">${SVG_NOTE}<span>${esc(w.notes)}</span></div>`:''}<div class="waitactions"><a class="callbtn" href="tel:${esc(w.phone)}">${SVG_PHONE}Call</a><button class="readybtn" onclick="promote('${w.id}')">${SVG_MAIL}Table is ready</button></div></div></div>`}).join(''):'<div class="empty">Waitlist is empty.</div>'}
+function renderService(el){let list=todays().filter(r=>r.status==='seated'||r.status==='arrived');el.innerHTML=`<div class="hero"><h2>Service Control</h2><p>Live arrivals, seating and table turnover</p></div><div class="section">Currently in service</div>${list.length?list.map(r=>`<div class="card"><div class="res"><div class="time">${esc(tableName(r.tableId))}<small>${r.party} covers</small></div><div><div class="name">${esc(r.name)}</div><div class="meta">${r.time} · ${r.status}</div></div><span class="pill ${r.status}">${r.status}</span></div><div class="buttons"><button class="btn primary" onclick="quickStatus('${r.id}','completed')">Complete / Clear</button><button class="btn ghost" onclick="quickStatus('${r.id}','seated')">Keep Seated</button></div></div>`).join(''):'<div class="empty">No active tables.</div>'}`}
+function renderFloor(el){let date=fmt(selected);el.innerHTML=`<div class="hero"><h2>Live Floor Plan</h2><p>Tap a table for actions • drag tables to reposition</p></div><div class="floor"><div class="floor-inner">${state.tables.map(t=>{let rs=state.reservations.find(r=>r.tableId===t.id&&r.date===date&&['booked','pending','arrived'].includes(r.status));let ss=state.reservations.find(r=>r.tableId===t.id&&r.date===date&&r.status==='seated');let cl=ss?'seated':rs?'booked':t.status==='cleaning'?'cleaning':'';return `<div class="table ${t.shape} ${cl}" style="left:${t.x}px;top:${t.y}px;width:${t.size}px;height:${t.size}px" onpointerdown="startDrag(event,'${t.id}')" onclick="tableAction('${t.id}',event)">${esc(t.name)}<small>${t.cap} seats</small></div>`}).join('')}</div></div><div class="legend"><span><i style="background:var(--green)"></i>Available</span><span><i style="background:var(--gold)"></i>Reserved</span><span><i style="background:var(--red)"></i>Seated</span><span><i style="background:#777"></i>Cleaning</span></div>`}
+function startDrag(e,id){let t=state.tables.find(x=>x.id===id);drag={id,sx:e.clientX,sy:e.clientY,x:t.x,y:t.y,moved:false};e.currentTarget.setPointerCapture?.(e.pointerId);e.currentTarget.onpointermove=ev=>{if(!drag)return;let dx=ev.clientX-drag.sx,dy=ev.clientY-drag.sy;if(Math.abs(dx)+Math.abs(dy)>8)drag.moved=true;t.x=Math.max(0,drag.x+dx);t.y=Math.max(0,drag.y+dy);ev.currentTarget.style.left=t.x+'px';ev.currentTarget.style.top=t.y+'px'};e.currentTarget.onpointerup=()=>{if(drag?.moved)save();drag=null;render()}}
+function tableAction(id,e){if(drag?.moved)return;let t=state.tables.find(x=>x.id===id),r=state.reservations.find(r=>r.tableId===id&&r.date===fmt(selected)&&r.status==='booked');if(r){if(confirm(`Seat ${r.name} at ${t.name}?`))quickStatus(r.id,'seated')}else{openRes();document.getElementById('rtable').value=id}}
+const rangeLabels={'1':'Today','7':'Last week','30':'Last 30 days','90':'Last 3 months','all':'All time'};
+function rangeDates(){if(reportRange==='all')return null;let end=new Date(),start=new Date();start.setDate(end.getDate()-(+reportRange-1));return [fmt(start),fmt(end)]}
+function reportInShift(t){if(!shifts[reportShift][1]||!t)return true;let [a,b]=shifts[reportShift][1].split('-');return t>=a&&t<=b}
+function reportFiltered(){let rng=rangeDates();return state.reservations.filter(r=>{if(rng&&(r.date<rng[0]||r.date>rng[1]))return false;if(reportShift&&!reportInShift(r.time))return false;if(reportSource!=='all'&&(r.source||'Direct')!==reportSource)return false;if(reportTag!=='all'&&guestTypeOf(r.phone)!==reportTag)return false;return true})}
+function reportWaitlist(){let rng=rangeDates();return state.waitlist.filter(w=>{let d=fmt(new Date(w.addedAt));return !rng||(d>=rng[0]&&d<=rng[1])})}
+function cycleReportRange(){const keys=Object.keys(rangeLabels);reportRange=keys[(keys.indexOf(reportRange)+1)%keys.length];render()}
+function cycleReportShift(){reportShift=(reportShift+1)%shifts.length;render()}
+function cycleReportSource(){const keys=['all',...sources];reportSource=keys[(keys.indexOf(reportSource)+1)%keys.length];render()}
+function cycleReportTag(){const keys=['all','regular','first','vip'];reportTag=keys[(keys.indexOf(reportTag)+1)%keys.length];render()}
+function reportTab(v){reportView=v;render()}
+function distBar(parts){let total=Math.max(1,parts.reduce((s,p)=>s+p.n,0));return `<div class="distbar">${parts.map(p=>`<span style="width:${p.n/total*100}%;background:${p.c}"></span>`).join('')}</div>`}
+function dotRow(parts){return `<div class="dotrow">${parts.map(p=>`<span><i style="background:${p.c}"></i>${p.n} ${p.l}</span>`).join('')}</div>`}
+function reportHeader(){let chips=[`<button class="selectchip" onclick="cycleReportShift()">${shifts[reportShift][0]} ▾</button>`,`<button class="selectchip" onclick="cycleReportTag()">${({all:'All guests',regular:'Regular',first:'First time',vip:'VIP'})[reportTag]} ▾</button>`,`<button class="selectchip" onclick="cycleReportSource()">${reportSource==='all'?'All sources':reportSource} ▾</button>`];return `<div class="subtabs">${['overview','reservations','guests','reviews'].map(v=>`<button class="subtab ${reportView===v?'active':''}" onclick="reportTab('${v}')">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div><div class="rangebar"><button class="selectchip" onclick="cycleReportRange()">📅 ${rangeLabels[reportRange]} ▾</button><button class="iconbtn" onclick="exportReports()" title="Download report">⬇</button></div><div class="filters" style="border-bottom:0">${chips.join('')}</div>`}
+function renderReports(el){el.innerHTML=reportHeader()+'<div id="reportBody"></div>';let body=document.getElementById('reportBody');if(reportView==='overview')renderReportsOverview(body);else if(reportView==='reservations')renderReportsReservations(body);else if(reportView==='guests')renderReportsGuests(body);else renderReportsReviews(body)}
+function renderReportsOverview(el){let list=reportFiltered(),wl=reportWaitlist();let totalC=list.reduce((s,r)=>s+r.party,0),completed=list.filter(r=>r.status==='completed').length,noshow=list.filter(r=>r.status==='noshow').length,cancelled=list.filter(r=>r.status==='cancelled').length;
+let srcCounts=sources.map((s,i)=>({l:s,n:list.filter(r=>(r.source||'Direct')===s).length,c:palette[i%palette.length]}));
+let isWalk=r=>(r.source||'Direct')==='Walk-in';
+function group(rows){let seated=rows.filter(r=>['seated','completed'].includes(r.status)).length,lost=rows.filter(r=>['cancelled','noshow'].includes(r.status)).length;return {seated,lost,total:rows.length}}
+let reservedRows=list.filter(r=>!isWalk(r)),walkRows=list.filter(isWalk);
+let gAll=group(list),gRes=group(reservedRows),gWalk=group(walkRows),gWait={seated:wl.filter(w=>w.status==='seated').length,lost:wl.filter(w=>w.status==='removed').length,total:wl.length};
+function newRepeat(rows){let n=0,r=0;rows.forEach(x=>guestTypeOf(x.phone)==='first'?n++:r++);return {n,r,total:rows.length}}
+let nrAll=newRepeat(list),nrRes=newRepeat(reservedRows),nrWalk=newRepeat(walkRows),nrWait=(()=>{let n=0,r=0;wl.forEach(x=>guestTypeOf(x.phone)==='first'?n++:r++);return {n,r,total:wl.length}})();
+let funnelStatuses=[['pending','Pending'],['booked','Confirmed'],['arrived','Arrived'],['seated','Seated'],['completed','Completed']];
+let fmax=Math.max(1,...funnelStatuses.map(s=>list.filter(r=>r.status===s[0]).length));
+el.innerHTML=`<div class="reportgrid"><div class="kpi"><div class="n">${list.length}</div><div class="l">Reservations</div></div><div class="kpi"><div class="n">${totalC}</div><div class="l">Covers</div></div><div class="kpi"><div class="n">${completed}</div><div class="l">Completed</div></div><div class="kpi"><div class="n">${noshow}</div><div class="l">No-show</div></div></div>
+<div class="growth-title">Growth via booking source</div><div class="growth-sub">${totalC} covers from ${list.length} reservations in the selected range</div>
+<div class="growth">${srcCounts.map(s=>`<div class="growthcard"><div class="gl">${s.l}</div><div class="gn">${s.n} <small>↗</small></div></div>`).join('')}</div>
+${distBar(srcCounts.map(s=>({n:s.n||0,c:s.c})))}${dotRow(srcCounts.map(s=>({n:s.n,c:s.c,l:s.l})))}
+<div class="section">Footfall report</div>
+<div class="rtable"><table><tr><th>&nbsp;</th><th>Seated</th><th>Lost</th><th>Total</th></tr><tr><td>Total</td><td>${gAll.seated}</td><td>${gAll.lost}</td><td>${gAll.total}</td></tr><tr><td>Reserved</td><td>${gRes.seated}</td><td>${gRes.lost}</td><td>${gRes.total}</td></tr><tr><td>Walked in</td><td>${gWalk.seated}</td><td>${gWalk.lost}</td><td>${gWalk.total}</td></tr><tr><td>Waitlisted</td><td>${gWait.seated}</td><td>${gWait.lost}</td><td>${gWait.total}</td></tr></table><div class="fnote">Lost is the total of cancelled, denied and no-showed bookings</div></div>
+${dotRow([{n:gRes.total,c:palette[0],l:'Reserved'},{n:gWalk.total,c:palette[1],l:'Walked in'},{n:gWait.total,c:palette[2],l:'Waitlisted'}])}
+<div class="section">New vs repeated guests</div>
+<div class="rtable"><table><tr><th>&nbsp;</th><th>New</th><th>Repeat</th><th>Total</th></tr><tr><td>Total</td><td>${nrAll.n}</td><td>${nrAll.r}</td><td>${nrAll.total}</td></tr><tr><td>Reserved</td><td>${nrRes.n}</td><td>${nrRes.r}</td><td>${nrRes.total}</td></tr><tr><td>Walked in</td><td>${nrWalk.n}</td><td>${nrWalk.r}</td><td>${nrWalk.total}</td></tr><tr><td>Waitlisted</td><td>${nrWait.n}</td><td>${nrWait.r}</td><td>${nrWait.total}</td></tr></table></div>
+${dotRow([{n:nrRes.total,c:palette[0],l:'Reserved'},{n:nrWalk.total,c:palette[1],l:'Walked in'},{n:nrWait.total,c:palette[2],l:'Waitlisted'}])}
+<div class="section">Reservation flow</div>
+<div class="funnel">${funnelStatuses.map(s=>{let n=list.filter(r=>r.status===s[0]).length;return `<div class="funnelrow"><span>${s[1]}</span><div class="bar"><i style="width:${n/fmax*100}%"></i></div><b>${n}</b></div>`}).join('')}</div>
+<div class="section">Performance</div>
+<div class="card"><div class="meta">No-show rate</div><b>${list.length?Math.round(noshow/list.length*100):0}%</b></div>
+<div class="card"><div class="meta">Cancellation rate</div><b>${list.length?Math.round(cancelled/list.length*100):0}%</b></div>
+<div class="card"><div class="meta">Average party size</div><b>${list.length?(totalC/list.length).toFixed(1):'0.0'} covers</b></div>
+${(()=>{const day=fmt(selected),dinner=shifts.find(x=>x[0]==='Dinner'),util=tableUtilization(state.reservations,dinner,day),peak=peakHour(state.reservations,dinner,day),turn=averageTableTurn(state.reservations,day);return `<div class="section">Table Performance</div><div class="rtable"><table><tr><th>Metric</th><th>Result</th></tr><tr><td>Dinner utilization</td><td>${util.pct}%</td></tr><tr><td>Peak hour</td><td>${peak||'No completed table activity'}</td></tr><tr><td>Average table turn</td><td>${turn==null?'—':formatDuration(turn)}</td></tr></table><div class="fnote">Utilization = occupied table minutes ÷ available table minutes. Based on actual seated/completed timestamps; current seated tables run until now.</div></div>`})()}`}
+function renderReportsReservations(el){let list=reportFiltered().slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));let byDay={};list.forEach(r=>{byDay[r.date]=(byDay[r.date]||0)+1});let days=Object.keys(byDay).sort();let max=Math.max(1,...Object.values(byDay));el.innerHTML=`<div class="section">Reservations by day</div><div class="barbox">${days.length?days.map(d=>`<div class="barrow"><span>${d.slice(5)}</span><div class="bar"><i style="width:${byDay[d]/max*100}%"></i></div><b>${byDay[d]}</b></div>`).join(''):'<div class="empty" style="padding:25px">No data</div>'}</div><div class="section">All reservations in range (${list.length})</div>${list.length?list.map(r=>`<div class="card"><div class="res"><div class="time">${r.date.slice(5)}<small>${r.time||'—'}</small></div><div><div class="name">${esc(r.name)}</div><div class="meta">Party ${r.party} · ${esc(tableName(r.tableId))} · ${esc(r.source||'Direct')}</div></div><span class="pill ${r.status}">${r.status}</span></div></div>`).join(''):'<div class="empty">No reservations in this range.</div>'}`}
+function renderReportsGuests(el){let list=reportFiltered();let byPhone={};list.forEach(r=>{byPhone[r.phone]=byPhone[r.phone]||{name:r.name,phone:r.phone,visits:0,covers:0};byPhone[r.phone].visits++;byPhone[r.phone].covers+=r.party});let arr=Object.values(byPhone).sort((a,b)=>b.visits-a.visits);let newCount=arr.filter(g=>guestTypeOf(g.phone)==='first').length,repeatCount=arr.length-newCount,vipCount=arr.filter(g=>guestTypeOf(g.phone)==='vip').length;el.innerHTML=`<div class="reportgrid"><div class="kpi"><div class="n">${arr.length}</div><div class="l">Guests in range</div></div><div class="kpi"><div class="n">${newCount}</div><div class="l">First time</div></div><div class="kpi"><div class="n">${repeatCount}</div><div class="l">Repeat</div></div><div class="kpi"><div class="n">${vipCount}</div><div class="l">VIP</div></div></div><div class="section">Top guests in range</div>${arr.length?arr.slice(0,20).map(g=>`<div class="card" onclick="openGuest('${esc(g.phone)}')"><div class="name">${esc(g.name)}${state.guests[g.phone]?.vip?'<span class="vip">VIP</span>':''}</div><div class="meta">${g.visits} reservation(s) in range · ${g.covers} covers · ${guestTypeOf(g.phone)}</div></div>`).join(''):'<div class="empty">No guest activity in this range.</div>'}`}
+function renderReportsReviews(el){let list=state.reviews.slice().sort((a,b)=>b.at-a.at);let avg=list.length?(list.reduce((s,r)=>s+r.rating,0)/list.length):0;el.innerHTML=`<div class="reviewscore"><div class="big">${avg.toFixed(1)}</div><div><div class="stars">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5-Math.round(avg))}</div><div class="meta">${list.length} review(s) recorded on this device</div></div></div><div class="section" style="display:flex;justify-content:space-between;align-items:center"><span>Reviews</span><button class="btn primary" style="text-transform:none" onclick="addReview()">＋ Add review</button></div>${list.length?list.map(r=>`<div class="reviewitem"><div class="rhead"><span>${esc(r.name)}</span><span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span></div>${r.comment?`<div class="meta" style="margin-top:5px">${esc(r.comment)}</div>`:''}<div class="meta" style="margin-top:3px;font-size:10px">${new Date(r.at).toLocaleDateString()} · ${esc(r.source||'Direct')}</div></div>`).join(''):'<div class="empty">No reviews yet. Add the first one from a guest\'s feedback.</div>'}`}
+function addReview(){let name=prompt('Guest name');if(!name)return;let rating=+prompt('Rating (1-5)','5');if(!rating||rating<1||rating>5)return toast('Enter a rating from 1 to 5');let comment=prompt('Comment (optional)')||'';state.reviews.push({id:id(),name,rating:Math.round(rating),comment,source:'Direct',at:Date.now()});save();toast('Review added');render()}
+function exportReports(){let list=reportFiltered();let rows=[['Date','Time','Guest','Phone','Party','Table','Status','Source','Occasion']].concat(list.map(r=>[r.date,r.time,r.name,r.phone,r.party,tableName(r.tableId),r.status,r.source||'Direct',r.occasion||'']));let csv=rows.map(a=>a.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');download('royal-swiss-report-'+rangeLabels[reportRange].replace(/\s+/g,'-').toLowerCase()+'.csv',csv,'text/csv')}
+function renderMore(el){el.innerHTML=`<div class="hero"><h2>Management</h2><p>Guest CRM, tables, settings and data controls</p></div><div class="more"><div class="item" onclick="guestDirectory()"><span>Guest CRM<small>VIP, visits, preferences and history</small></span>›</div><div class="item" onclick="openTableMgr()"><span>Manage Tables<small>Capacity, shape, floor positions and status</small></span>›</div><div class="item" onclick="tableRecommendations()"><span>Table Recommendations<small>Find suitable tables by party size</small></span>›</div><div class="item" onclick="settings()"><span>Settings<small>Restaurant details and operating policy</small></span>›</div><div class="item" onclick="exportCSV()"><span>Export Reservations<small>Download CSV for management reporting</small></span>›</div><div class="item" onclick="backup()"><span>Backup Data<small>Save complete JSON backup</small></span>›</div><div class="item" onclick="resetDemo()"><span>Reset Demo Data<small>Remove all local reservation data</small></span>›</div><div class="item" onclick="logoutUser()"><span>Sign Out<small>Securely sign out from this device</small></span>›</div></div>`}
+function openRes(){document.getElementById('resTitle').textContent='New Reservation';['rid','rname','rphone','roccasion','rnotes'].forEach(x=>document.getElementById(x).value='');document.getElementById('rparty').value=2;document.getElementById('rdate').value=fmt(selected);document.getElementById('rtime').value='';document.getElementById('rstatus').value='booked';document.getElementById('rsource').value='Direct';fillTables();document.getElementById('editActions').innerHTML='';openM('resModal')}
+function fillTables(){let party=+document.getElementById('rparty').value||1;document.getElementById('rtable').innerHTML='<option value="">Unassigned</option>'+state.tables.map(t=>`<option value="${t.id}" ${t.cap<party?'disabled':''}>${esc(t.name)} (${t.cap}${t.cap<party?' — too small':''})</option>`).join('');let h=document.getElementById('tableHint');if(h)h.textContent=`Showing tables for ${party} guest${party===1?'':'s'}. Tables smaller than the party size are disabled.`}
+function editRes(id){let r=state.reservations.find(x=>x.id===id);if(!r)return;document.getElementById('resTitle').textContent='Edit Reservation';document.getElementById('rid').value=r.id;document.getElementById('rname').value=r.name;document.getElementById('rphone').value=r.phone;document.getElementById('rparty').value=r.party;document.getElementById('rdate').value=r.date;document.getElementById('rtime').value=r.time;document.getElementById('rstatus').value=r.status;document.getElementById('roccasion').value=r.occasion||'';document.getElementById('rnotes').value=r.notes||'';document.getElementById('rsource').value=r.source||'Direct';fillTables();document.getElementById('rtable').value=r.tableId||'';document.getElementById('editActions').innerHTML=`<button class="btn gold" onclick="confirm('${r.id}')">Send Confirmation</button><button class="btn ghost" onclick="openGuest('${r.phone}')">Guest Profile</button>`;openM('resModal')}
+function reservationConflict(date,time,tableId,party,excludeId){
+  if(!tableId)return null;
+  const table=state.tables.find(t=>t.id===tableId);
+  if(!table)return 'Selected table no longer exists.';
+  if(party>table.cap)return `Table ${table.name} has capacity for ${table.cap} guests. Please select a larger table.`;
+  const conflict=state.reservations.find(r=>r.id!==excludeId&&r.date===date&&r.tableId===tableId&&!['cancelled','noshow','completed'].includes(r.status)&&Math.abs(minutes(r.time)-minutes(time))<120);
+  return conflict?`Table ${table.name} is already reserved for ${conflict.name} at ${conflict.time}. Please choose another table or time.`:null;
+}
+function minutes(t){if(!t)return 0;const [h,m]=t.split(':').map(Number);return h*60+m}
+function localDateTime(date,time){if(!date||!time)return null;const [y,mo,d]=date.split('-').map(Number),[h,m]=time.split(':').map(Number);return new Date(y,mo-1,d,h,m,0,0)}
+function operatingMinutesForShift(shiftKey){if(!shiftKey||!shiftKey[1])return 24*60;let [a,b]=shiftKey[1].split('-').map(minutes);return b>=a?b-a:(24*60-a)+b}
+function overlapMinutes(start,end,windowStart,windowEnd){let a=Math.max(start,windowStart),b=Math.min(end,windowEnd);return Math.max(0,b-a)}
+function reservationOccupiedInterval(r,now){
+  if(!r||!['seated','completed'].includes(r.status))return null;
+  let start=r.seatedAt?new Date(r.seatedAt):localDateTime(r.date,r.time);
+  if(!start)return null;
+  let end=r.completedAt?new Date(r.completedAt):(r.status==='seated'?now:null);
+  if(!end||end<=start)return null;
+  return [start,end];
+}
+function tableUtilization(rows,shiftKey,referenceDate){
+  const activeTables=state.tables.filter(t=>t.status!=='cleaning');
+  if(!activeTables.length)return {pct:0,occupied:0,available:0,complete:0};
+  const date=referenceDate||fmt(selected), isToday=date===fmt(new Date()), now=new Date();
+  let windowStart=0,windowEnd=24*60;
+  if(shiftKey&&shiftKey[1]){[windowStart,windowEnd]=shiftKey[1].split('-').map(minutes);}
+  const crosses=windowEnd<=windowStart;
+  const dayBase=localDateTime(date,'00:00');
+  const windows=crosses?[[dayBase, new Date(dayBase.getTime()+(24*60-windowStart)*60000)]]:[[new Date(dayBase.getTime()+windowStart*60000),new Date(dayBase.getTime()+windowEnd*60000)]];
+  if(crosses){windows.push([new Date(dayBase.getTime()),new Date(dayBase.getTime()+windowEnd*60000)]);}
+  let occupied=0,complete=0;
+  rows.filter(r=>r.date===date&&activeTables.some(t=>t.id===r.tableId)).forEach(r=>{
+    const iv=reservationOccupiedInterval(r,now); if(!iv)return;
+    let added=0;
+    if(crosses){const nextDayStart=new Date(dayBase.getTime()+24*60*60000); added+=overlapMinutes(iv[0].getTime(),iv[1].getTime(),windows[0][0].getTime(),windows[0][1].getTime());added+=overlapMinutes(iv[0].getTime(),iv[1].getTime(),nextDayStart.getTime(),nextDayStart.getTime()+windowEnd*60000);}
+    else added=overlapMinutes(iv[0].getTime(),iv[1].getTime(),windows[0][0].getTime(),windows[0][1].getTime());
+    occupied+=added/60000;if(r.status==='completed')complete++;
+  });
+  const available=activeTables.length*(operatingMinutesForShift(shiftKey));
+  const capped=Math.min(occupied,available);
+  return {pct:available?Math.round(capped/available*100):0,occupied:Math.round(occupied),available,complete};
+}
+function formatDuration(mins){if(!isFinite(mins)||mins<0)return '—';let h=Math.floor(mins/60),m=Math.round(mins%60);if(m===60){h++;m=0}return h?`${h}h ${m}m`:`${m}m`}
+function peakHour(rows,shiftKey,date){
+  const hours=[];let startH=0,endH=24;
+  if(shiftKey&&shiftKey[1]){let [a,b]=shiftKey[1].split('-').map(minutes);startH=Math.floor(a/60);endH=Math.ceil(b/60);}
+  for(let h=startH;h<endH;h++){let occ=0;const ws=h*60,we=Math.min((h+1)*60,24*60);rows.filter(r=>r.date===date&&r.status==='completed'&&r.tableId).forEach(r=>{let iv=reservationOccupiedInterval(r,new Date());if(!iv)return;let ds=localDateTime(date,'00:00').getTime();occ+=overlapMinutes(iv[0].getTime(),iv[1].getTime(),ds+ws*60000,ds+we*60000)/60000});hours.push({h,occ});}
+  if(!hours.length)return null;hours.sort((a,b)=>b.occ-a.occ);let p=hours[0];if(p.occ<=0)return null;return `${String(p.h).padStart(2,'0')}:00–${String((p.h+1)%24).padStart(2,'0')}:00`;
+}
+function averageTableTurn(rows,date){let vals=[];rows.filter(r=>r.date===date&&r.status==='completed'&&r.tableId).forEach(r=>{let iv=reservationOccupiedInterval(r,new Date());if(iv)vals.push((iv[1]-iv[0])/60000)});return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null}
+function saveRes(){let idv=document.getElementById('rid').value,name=document.getElementById('rname').value.trim(),phone=document.getElementById('rphone').value.trim(),party=+document.getElementById('rparty').value||1,date=document.getElementById('rdate').value,time=document.getElementById('rtime').value,tableId=document.getElementById('rtable').value;if(!name||!phone||!date||!time)return toast('Guest, phone, date and time are required');let conflict=reservationConflict(date,time,tableId,party,idv);if(conflict)return toast(conflict);let r={id:idv||id(),name,phone,party,date,time,tableId,status:document.getElementById('rstatus').value,source:document.getElementById('rsource').value||'Direct',occasion:document.getElementById('roccasion').value.trim(),notes:document.getElementById('rnotes').value.trim(),createdAt:idv?(state.reservations.find(x=>x.id===idv)?.createdAt||Date.now()):Date.now()};if(idv){let i=state.reservations.findIndex(x=>x.id===idv);state.reservations[i]=r}else state.reservations.push(r);let g=state.guests[phone]||{phone,name,visits:0,vip:false,guestType:'first'};g.name=name;g.visits=(g.visits||0)+(idv?0:1);g.guestType=g.vip?'vip':(g.visits<=1?'first':'regular');g.lastVisit=date;state.guests[phone]=g;save();closeM('resModal');toast(idv?'Reservation updated':'Reservation booked');render()}
+function quickStatus(id,s){let r=state.reservations.find(x=>x.id===id);if(!r)return;r.status=s;if(s==='seated')r.seatedAt=Date.now();if(s==='completed')r.completedAt=Date.now();save();toast('Status updated: '+s);render()}
+function confirm(id){let r=state.reservations.find(x=>x.id===id);if(!r)return;let msg=`Dear ${r.name}, your reservation at Royal Swiss Lahore is confirmed for ${r.date} at ${r.time} for ${r.party} guest(s)${r.tableId?' at '+tableName(r.tableId):''}. ${state.settings.policy}`;document.getElementById('confirmBody').innerHTML=`<div class="note">${esc(msg)}</div><div class="buttons"><button class="btn primary" onclick="copyText(${JSON.stringify(msg)})">Copy Message</button><a class="btn ghost" style="text-decoration:none" href="https://wa.me/${r.phone.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}" target="_blank">WhatsApp</a><a class="btn ghost" style="text-decoration:none" href="sms:${r.phone}?body=${encodeURIComponent(msg)}">SMS</a></div>`;openM('confirmModal')}
+function copyText(s){navigator.clipboard?.writeText(s);toast('Message copied')}
+function openGuest(phone){let g=state.guests[phone]||{name:'Unknown',phone,visits:0,vip:false};let hist=state.reservations.filter(r=>r.phone===phone).sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('guestBody').innerHTML=`<div class="hero" style="padding:0 0 12px"><h2>${esc(g.name)} ${g.vip?'<span class="vip">VIP</span>':''}</h2><p>${esc(phone)} · ${g.visits||0} visits · ${g.vip?'VIP':((g.visits||0)<=1?'New':'Regular')} · Last ${g.lastVisit||'—'}</p></div><div class="buttons"><button class="btn gold" onclick="toggleVIP('${phone}')">${g.vip?'Remove VIP':'Mark VIP'}</button><button class="btn ghost" onclick="setGuestType('${phone}','regular')">Regular</button><button class="btn ghost" onclick="setGuestType('${phone}','first')">New</button></div><div class="section">Reservation history</div>${hist.length?hist.map(r=>`<div class="card"><b>${r.date} ${r.time}</b><div class="meta">${r.party} covers · ${tableName(r.tableId)} · ${r.status}</div></div>`).join(''):'<div class="empty">No history</div>'}`;openM('guestModal')}
+function setGuestType(phone,type){const g=state.guests[phone];if(!g)return;if(type==='vip'){g.vip=true;g.guestType='vip'}else if(type==='regular'){g.vip=false;g.guestType='regular'}else{g.vip=false;g.guestType='first'}save();closeM('guestModal');toast('Guest type updated');render()}
+function toggleVIP(phone){const g=state.guests[phone];if(!g)return;setGuestType(phone,g.vip?'regular':'vip')}
+function fab(){if(view==='overview'&&currentTab==='waitlist')openWait();else openRes()}
+function openWait(){['wname','wphone','warea','woccasion','wnotes'].forEach(x=>document.getElementById(x).value='');document.getElementById('wparty').value=2;document.getElementById('wwait').value=15;openM('waitModal')}
+function saveWait(){let name=w('wname'),phone=w('wphone');if(!name||!phone)return toast('Name and phone required');state.waitlist.push({id:id(),name,phone,party:+w('wparty')||1,quoted:+w('wwait')||0,area:w('warea'),occasion:w('woccasion'),notes:w('wnotes'),addedAt:Date.now(),status:'waiting'});save();closeM('waitModal');toast('Added to waitlist');render()}
+function w(id){return document.getElementById(id).value.trim()}
+function promote(id){let w=state.waitlist.find(x=>x.id===id);if(!w)return;let free=state.tables.find(t=>!state.reservations.some(r=>r.tableId===t.id&&r.date===fmt(selected)&&['booked','pending','arrived','seated'].includes(r.status)));w.status='seated';state.reservations.push({id:id(),name:w.name,phone:w.phone,party:w.party,date:fmt(selected),time:new Date().toTimeString().slice(0,5),tableId:free?.id||'',status:'seated',occasion:'Walk-in / Waitlist',notes:'Promoted from waitlist',createdAt:Date.now()});save();toast(free?'Guest seated at '+free.name:'Guest seated — assign table');render()}
+function removeWait(id){let w=state.waitlist.find(x=>x.id===id);if(w)w.status='removed';save();render()}
+function tableRecommendations(){let p=+prompt('How many guests?','4')||0;if(!p)return;let suitable=state.tables.filter(t=>t.status!=='cleaning'&&t.cap>=p).sort((a,b)=>a.cap-b.cap);document.getElementById('content').innerHTML=`<div class="hero"><h2>Table Recommendations</h2><p>Best available capacity for ${p} guest${p===1?'':'s'}</p></div>${suitable.length?suitable.map(t=>`<div class="card"><div class="name">${esc(t.name)}</div><div class="meta">Capacity ${t.cap} · ${esc(t.shape)} · ${t.status||'available'}</div></div>`).join(''):'<div class="empty">No suitable tables found.</div>'}`}
+function openTableMgr(){let l=document.getElementById('tableList');l.innerHTML=state.tables.map(t=>`<div class="card"><b>${esc(t.name)}</b><div class="meta">${t.cap} seats · ${t.shape} · ${t.status||'available'}</div><div class="buttons"><button class="btn ghost" onclick="toggleCleaning('${t.id}')">${t.status==='cleaning'?'Mark Available':'Mark Cleaning'}</button><button class="btn danger" onclick="deleteTable('${t.id}')">Delete</button></div></div>`).join('');openM('tableModal')}
+function addTable(){let name=w('tname');if(!name)return toast('Table name required');state.tables.push({id:id(),name,cap:+w('tcap')||4,shape:document.getElementById('tshape').value,size:+document.getElementById('tsize').value,x:20+(state.tables.length%3)*145,y:20+Math.floor(state.tables.length/3)*130,status:'available'});save();document.getElementById('tname').value='';openTableMgr();render()}
+function toggleCleaning(id){let t=state.tables.find(x=>x.id===id);t.status=t.status==='cleaning'?'available':'cleaning';save();openTableMgr();render()}
+function deleteTable(id){if(state.reservations.some(r=>r.tableId===id&&r.status!=='cancelled'))return toast('Cannot delete a table with active reservations');state.tables=state.tables.filter(t=>t.id!==id);save();openTableMgr();render()}
+function openNavi(){document.getElementById('naviChat').innerHTML='';openM('naviModal');naviReply("Hello. I’m Navi. I can analyze your reservation data on this device. What would you like to know?")}
+function naviAdd(role,text){let c=document.getElementById('naviChat');let d=document.createElement('div');d.className='navi-msg '+(role==='user'?'navi-user':'navi-bot');d.textContent=text;c.appendChild(d);c.scrollTop=c.scrollHeight}
+function naviReply(text){naviAdd('bot',text)}
+function naviQuick(q){let labels={summary:'Give me today’s summary',arrivals:'Who is arriving next?',tables:'Which tables are available?',vip:'Show today’s VIP guests',seated:'Who is currently seated?',waitlist:'What is on the waitlist?'};naviAdd('user',labels[q]);naviAnswer(q)}
+function naviAnswer(q){let day=todays(),now=new Date(),today=fmt(now);if(q==='summary'){let covers=day.reduce((a,r)=>a+r.party,0),confirmed=day.filter(r=>r.status==='booked').length,seated=day.filter(r=>r.status==='seated').length,noshow=day.filter(r=>r.status==='noshow').length;return naviReply(`Today’s reservation summary\n\nReservations: ${day.length}\nCovers: ${covers}\nConfirmed: ${confirmed}\nSeated: ${seated}\nNo-shows: ${noshow}\nTables: ${state.tables.length}`)}if(q==='arrivals'){let upcoming=day.filter(r=>['pending','booked','arrived'].includes(r.status)&&r.time>=now.toTimeString().slice(0,5)).sort((a,b)=>a.time.localeCompare(b.time)).slice(0,8);return naviReply(upcoming.length?upcoming.map(r=>`${r.time} — ${r.name} · ${r.party} covers · ${tableName(r.tableId)}`).join('\n'):'No upcoming arrivals found for today.')}if(q==='tables'){let used=day.filter(r=>r.tableId&&['pending','booked','arrived','seated'].includes(r.status)).map(r=>r.tableId);let free=state.tables.filter(t=>!used.includes(t.id)&&t.status!=='cleaning');return naviReply(free.length?free.map(t=>`${t.name} — ${t.cap} seats`).join('\n'):'No available tables found.')}if(q==='vip'){let vip=day.filter(r=>state.guests[r.phone]?.vip);return naviReply(vip.length?vip.map(r=>`${r.time} — ${r.name} · ${r.party} covers · ${tableName(r.tableId)}`).join('\n'):'No VIP reservations today.')}if(q==='seated'){let seated=day.filter(r=>r.status==='seated');return naviReply(seated.length?seated.map(r=>`${tableName(r.tableId)} — ${r.name} · ${r.party} covers`).join('\n'):'No guests are currently seated.')}if(q==='waitlist'){let w=state.waitlist.filter(x=>x.status==='waiting');return naviReply(w.length?w.map(x=>`${x.name} · ${x.party} covers · ${x.quoted} min · ${x.area||'Any area'}`).join('\n'):'Waitlist is currently empty.')}}
+function askNavi(){let input=document.getElementById('naviInput'),q=input.value.trim();if(!q)return;naviAdd('user',q);input.value='';let x=q.toLowerCase();if(/summary|today|how many reservation|how many cover/.test(x))return naviAnswer('summary');if(/arrival|coming|upcoming|next guest/.test(x))return naviAnswer('arrivals');if(/available table|free table|open table/.test(x))return naviAnswer('tables');if(/vip|important guest/.test(x))return naviAnswer('vip');if(/seated|sitting|currently dining/.test(x))return naviAnswer('seated');if(/waitlist|waiting/.test(x))return naviAnswer('waitlist');let found=state.reservations.filter(r=>(r.name+' '+r.phone).toLowerCase().includes(x));if(found.length)return naviReply(found.slice(0,8).map(r=>`${r.date} ${r.time} — ${r.name} · ${r.party} covers · ${tableName(r.tableId)} · ${r.status}`).join('\n'));naviReply("I can help with today’s summary, arrivals, available tables, VIP guests, seated guests, waitlist, or a specific guest name/phone. Try: “How many covers today?”")}
+
+function guestDirectory(){let list=Object.values(state.guests).sort((a,b)=>(b.visits||0)-(a.visits||0));document.getElementById('content').innerHTML=`<div class="hero"><h2>Guest CRM</h2><p>${list.length} guest profiles</p></div><div class="searchlist">${list.length?list.map(g=>`<div class="card" onclick="openGuest('${esc(g.phone)}')"><div class="name">${esc(g.name)}${g.vip?'<span class="vip">VIP</span>':''}</div><div class="meta">${esc(g.phone)} · ${g.visits||0} visits · ${g.vip?'VIP':((g.visits||0)<=1?'New':'Regular')} · Last ${g.lastVisit||'—'}</div></div>`).join(''):'<div class="empty">No guest profiles yet.</div>'}</div>`}
+function settings(){let s=prompt('Restaurant name',state.settings.restaurant);if(s===null)return;state.settings.restaurant=s||state.settings.restaurant;let p=prompt('Confirmation policy',state.settings.policy);if(p!==null)state.settings.policy=p;save();toast('Settings saved')}
+function exportCSV(){let rows=[['Date','Time','Guest','Phone','Party','Table','Status','Occasion','Notes']].concat(state.reservations.map(r=>[r.date,r.time,r.name,r.phone,r.party,tableName(r.tableId),r.status,r.occasion||'',r.notes||'']));let csv=rows.map(a=>a.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');download('royal-swiss-reservations.csv',csv,'text/csv');}
+function backup(){download('royal-swiss-reservations-backup.json',JSON.stringify(state,null,2),'application/json')}
+function download(name,data,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('File prepared')}
+function resetDemo(){if(confirm('Delete all reservations, guests and waitlist data?')){state.reservations=[];state.waitlist=[];state.guests={};save();render();toast('Reservation data reset')}}
+injectIcons();
+init();
+startFirebase();
+</script>
+</body></html>
